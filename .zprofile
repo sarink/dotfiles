@@ -10,3 +10,11 @@ for _brew in /opt/homebrew/bin/brew /usr/local/bin/brew "$HOME/homebrew/bin/brew
   fi
 done
 unset _brew
+
+# mise shims back in front. /etc/zprofile's path_helper and brew shellenv above
+# both put /opt/homebrew/bin ahead of the shims .zshenv added, so a Homebrew
+# node (pulled in as a formula dependency) beat mise's per-project version in
+# login shells that never run .zshrc, such as Claude Code agent sessions.
+if [ -d "$HOME/.local/share/mise/shims" ]; then
+  export PATH="$HOME/.local/share/mise/shims:$PATH"
+fi
